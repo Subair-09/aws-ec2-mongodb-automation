@@ -1,18 +1,16 @@
-# Project Screenshots Guide
+# Project Screenshots
 
-To make your GitHub repository stand out to hiring managers and recruiters, take screenshots of your live deployment and save them into this folder (`docs/screenshots/`):
+This directory contains live verification screenshots from the production deployment of the AWS EC2 MongoDB Automation project:
 
 1. **`01-terminal-dashboard.png`**:
-   - Screenshot of your terminal running `python scripts/monitor_server.py --once` showing the colorful metrics dashboard.
+   - Live CLI performance dashboard running `python scripts/monitor_server.py`, displaying CPU utilization, RAM usage, and real-time MongoDB daemon status.
 2. **`02-aws-ec2-instance.png`**:
-   - Screenshot of your AWS EC2 Console showing `mongodb-automation-server` with `2/2 checks passed` and state `Running`.
+   - AWS EC2 Management Console showing `mongodb-automation-server` (`i-065d514a7d0f6b282`) running with `3/3 status checks passed` in `us-east-1d`.
 3. **`03-aws-cloudwatch-alarms.png`**:
-   - Screenshot of your AWS CloudWatch Console showing the 5 active alarms (`OK` state).
-4. **`04-aws-secrets-manager.png`**:
-   - Screenshot of your AWS Secrets Manager Console showing `mongodb-admin-credentials`.
-5. **`05-vscode-test-suite.png`**:
-   - Screenshot of your VS Code terminal showing `pytest tests/ -v` with all 26 tests passing in green.
+   - AWS CloudWatch Console overview displaying the active CloudWatch alarms (CPU, memory, disk, service status).
+4. **`04-ec2-provisioning-terminal.png`**:
+   - VS Code terminal log showing end-to-end execution of `python scripts/create_ec2.py`, including automated IAM role setup, Security Group ingress filtering, EBS encryption, and IMDSv2 enforcement.
+5. **`05-aws-sns-topic.png`**:
+   - AWS Simple Notification Service (SNS) Subscriptions console showing the confirmed email subscriber (`nuddywale@gmail.com`) for topic `mongodb-server-alerts`.
 6. **`06-sns-email-confirmation.png`**:
-   - Screenshot of the email confirmation from AWS Notifications for `nuddywale@gmail.com`.
-
-Once you save the image files here, they will automatically render inside the main `README.md`!
+   - Gmail inbox notification from AWS confirming the SNS subscription for automated infrastructure alerts.

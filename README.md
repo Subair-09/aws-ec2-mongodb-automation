@@ -61,17 +61,16 @@ flowchart TD
 
 ## Visual Showcase & Live Screenshots
 
-Adding live screenshots of your deployment provides visual verification for technical portfolio reviews:
+Live verification screenshots from our end-to-end production deployment:
 
 | Component | Screenshot | Description |
 | :--- | :--- | :--- |
 | **Terminal Dashboard** | ![Terminal Dashboard](docs/screenshots/01-terminal-dashboard.png) | Real-time CLI performance dashboard displaying CPU, RAM, Disk, and MongoDB service health. |
-| **AWS EC2 Console** | ![AWS EC2 Console](docs/screenshots/02-aws-ec2-instance.png) | Provisioned Ubuntu 24.04 LTS instance with `2/2 status checks passed`, encrypted EBS, and tags. |
-| **CloudWatch Alarms** | ![CloudWatch Alarms](docs/screenshots/03-aws-cloudwatch-alarms.png) | All 5 automated alarms (CPU, RAM, Disk, Status Check, MongoDB Service) in active `OK` state. |
-| **Secrets Manager** | ![AWS Secrets Manager](docs/screenshots/04-aws-secrets-manager.png) | Secure credential storage with auto-generated 32-character database credentials. |
-| **VS Code Test Suite** | ![VS Code Tests](docs/screenshots/05-vscode-test-suite.png) | Pytest test runner executing 26 unit and mock tests with 100% pass rate. |
-| **SNS Email Alert** | ![SNS Email Alert](docs/screenshots/06-sns-email-confirmation.png) | Amazon SNS subscription confirmation and incident notification delivery. |
-
+| **AWS EC2 Console** | ![AWS EC2 Console](docs/screenshots/02-aws-ec2-instance.png) | Provisioned Ubuntu 24.04 LTS instance with `3/3 status checks passed`, encrypted EBS, and tags. |
+| **CloudWatch Alarms** | ![CloudWatch Alarms](docs/screenshots/03-aws-cloudwatch-alarms.png) | Automated CloudWatch alarms (CPU, RAM, Disk, Status Check, MongoDB Service) monitoring instance health. |
+| **Automated EC2 Provisioning** | ![EC2 Provisioning Terminal](docs/screenshots/04-ec2-provisioning-terminal.png) | VS Code terminal executing `create_ec2.py` with automated IAM instance profiles, security groups, and IMDSv2. |
+| **Amazon SNS Subscriptions** | ![Amazon SNS Console](docs/screenshots/05-aws-sns-topic.png) | AWS SNS console displaying confirmed alert subscriber endpoint (`nuddywale@gmail.com`) for real-time notifications. |
+| **SNS Email Confirmation** | ![SNS Email Alert](docs/screenshots/06-sns-email-confirmation.png) | AWS SNS notification delivery confirming email subscription for automated infrastructure alerts. |
 
 ## Key Features & Security Best Practices
 
