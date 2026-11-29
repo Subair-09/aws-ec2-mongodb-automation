@@ -1,0 +1,92 @@
+# ==============================================================================
+# AWS EC2 AUTOMATION, MONGODB & SERVER MONITORING CONFIGURATION
+# ==============================================================================
+
+aws:
+  # Target AWS Region for all resources
+  region: "us-east-1"
+  # Optional: AWS CLI profile name (set null to use default credentials chain)
+  profile: null
+
+ec2:
+  # Metadata and Tagging
+  project_name: "mongodb-automation-server"
+  environment: "production"
+  
+  # Compute Configuration
+  # Supported architectures: x86_64 (e.g. t3.small, t3.medium)
+  instance_type: "t3.small"
+  
+  # Ubuntu 24.04 LTS (Noble Numbat)
+  # Leave empty ("") to dynamically query Canonical's official AMI for the chosen region
+  ami_id: ""
+  
+  # SSH Key Pair Name (optional: SSM Session Manager provides secure shell without open ports)
+  key_name: null
+  
+  # IAM Instance Profile with AmazonSSMManagedInstanceCore & CloudWatchAgentServerPolicy
+  iam_instance_profile: "EC2-SSM-CloudWatch-Instance-Profile"
+  # Auto-provision the IAM role and instance profile if it does not exist
+  create_iam_role_if_missing: true
+
+  # Storage Configuration (EBS)
+  storage:
+    volume_size_gb: 20
+    volume_type: "gp3"
+    # Mandatory EBS volume encryption using AWS managed key (aws/ebs)
+    encrypted: true
+    delete_on_termination: true
+
+  # Security & Network Settings
+  security:
+    security_group_name: "mongodb-automation-ec2-sg"
+    # Restrict SSH (Port 22) strictly to your public IP.
+    # If left empty and auto_detect_ip is true, the script queries your current public IP.
+    allowed_ssh_cidr: ""
+    auto_detect_ip: true
+    # Enable EC2 Detailed Monitoring (1-minute CloudWatch metric intervals)
+    enable_detailed_monitoring: true
+    # Mandatory IMDSv2 (Instance Metadata Service v2) to prevent SSRF vulnerabilities
+    require_imdsv2: true
+
+  # Additional Resource Tags
+  tags:
+    Project: "AWS-EC2-MongoDB-Automation"
+    Environment: "Production"
+    ManagedBy: "Boto3-Automation"
+    Owner: "DevOps-Team"
+
+mongodb:
+  # MongoDB Community Server version (8.0 is official LTS for Ubuntu 24.04 Noble)
+  version: "8.0"
+  # Port (Must NEVER be exposed publicly)
+  port: 27017
+  # Binding strictly to localhost to prevent external listening
+  bind_ip: "127.0.0.1"
+  # Administrative User configuration
+  admin_username: "mongoadmin"
+  # Name of secret in AWS Secrets Manager storing DB credentials
+  secret_name: "mongodb-admin-credentials"
+  # Auto-generate a cryptographically secure 32-character password if not provided
+  generate_strong_password: true
+
+monitoring:
+  # Terminal real-time monitoring polling interval in seconds
+  interval_seconds: 60
+  
+  # Metric threshold alerts
+  thresholds:
+    cpu_utilization_percent: 80.0
+    memory_utilization_percent: 80.0
+    disk_utilization_percent: 85.0
+    status_check_failed: 1
+    
+  # Amazon SNS Notifications
+  sns:
+    topic_name: "mongodb-server-alerts"
+    # Destination email for alerts (Must confirm subscription via email link)
+    email: "devops-alerts@example.com"
+
+  # CloudWatch Agent Settings
+  cloudwatch_agent:
+    metrics_collection_interval: 60
