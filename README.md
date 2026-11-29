@@ -72,9 +72,6 @@ Adding live screenshots of your deployment provides visual verification for tech
 | **VS Code Test Suite** | ![VS Code Tests](docs/screenshots/05-vscode-test-suite.png) | Pytest test runner executing 26 unit and mock tests with 100% pass rate. |
 | **SNS Email Alert** | ![SNS Email Alert](docs/screenshots/06-sns-email-confirmation.png) | Amazon SNS subscription confirmation and incident notification delivery. |
 
-> *Tip: Save your screenshots into the `docs/screenshots/` directory using the filenames above to display them automatically.*
-
----
 
 ## Key Features & Security Best Practices
 
